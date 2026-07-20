@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobia Vaity — AI Product Manager Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #e94560;
+            --gold: #c9a227;
+            --text: #2d2d3a;
+            --text-light: #6b6b7b;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --border: #e8e8f0;
+            --gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+
+        /* Hero */
+        .hero {
+            background: var(--gradient);
+            padding: 80px 5% 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -30%; right: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(233,69,96,0.12) 0%, transparent 70%);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.4rem 1rem; border-radius: 50px;
+            color: #ff6b81; font-size: 0.8rem; font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            color: white; line-height: 1.15; margin-bottom: 0.8rem;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero-subtitle {
+            color: rgba(255,255,255,0.7); font-size: 1rem;
+            max-width: 620px; margin: 0 auto 1.5rem;
+        }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 2rem;
+            margin-bottom: 1.5rem; flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
+        .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+        .hero-contact {
+            display: flex; justify-content: center; gap: 1.2rem;
+            flex-wrap: wrap; margin-bottom: 2rem;
+        }
+        .hero-contact a {
+            color: rgba(255,255,255,0.8); text-decoration: none;
+            font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;
+            transition: color 0.3s;
+        }
+        .hero-contact a:hover { color: var(--gold); }
+
+        /* Skills inline in hero */
+        .hero-skills {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 0.5rem; max-width: 700px; margin: 0 auto;
+        }
+        .hero-skill-tag {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.8);
+            padding: 0.3rem 0.8rem; border-radius: 50px;
+            font-size: 0.75rem; transition: all 0.3s;
+        }
+        .hero-skill-tag:hover {
+            background: var(--accent); border-color: var(--accent);
+            color: white;
+        }
+
+        /* Sections */
+        section { padding: 60px 5%; }
+        .section-container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 2.5rem; }
+        .section-tag {
+            display: inline-block; background: rgba(233,69,96,0.1);
+            color: var(--accent); padding: 0.3rem 0.9rem;
+            border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--primary); margin-bottom: 0.5rem;
+        }
+        .section-desc { color: var(--text-light); font-size: 0.95rem; }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            background: var(--card); border-radius: 16px;
+            border: 1px solid var(--border); overflow: hidden;
+            transition: all 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+        .project-image {
+            height: 140px; background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .project-image i { font-size: 2.2rem; color: rgba(255,255,255,0.9); }
+        .project-badge {
+            position: absolute; top: 0.8rem; right: 0.8rem;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+            color: white; padding: 0.2rem 0.6rem;
+            border-radius: 50px; font-size: 0.65rem;
+            font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .project-content { padding: 1.3rem; }
+        .project-meta {
+            display: flex; gap: 0.8rem; margin-bottom: 0.5rem;
+        }
+        .project-meta span {
+            font-size: 0.7rem; color: var(--accent);
+            font-weight: 600; text-transform: uppercase;
+        }
+        .project-card h3 {
+            font-size: 1rem; color: var(--primary);
+            margin-bottom: 0.5rem; font-weight: 700;
+        }
+        .project-card p {
+            color: var(--text-light); font-size: 0.85rem;
+            line-height: 1.6; margin-bottom: 0.8rem;
+        }
+        .project-tags {
+            display: flex; flex-wrap: wrap; gap: 0.3rem;
+            margin-bottom: 0.8rem;
+        }
+        .project-tag {
+            background: var(--bg); color: var(--text-light);
+            padding: 0.2rem 0.6rem; border-radius: 50px;
+            font-size: 0.7rem; border: 1px solid var(--border);
+        }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            color: var(--accent); text-decoration: none;
+            font-weight: 600; font-size: 0.82rem;
+        }
+
+        /* Experience */
+        .timeline { position: relative; padding-left: 1.5rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0;
+            bottom: 0; width: 2px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--primary) 100%);
+        }
+        .timeline-item {
+            position: relative; padding-bottom: 1.8rem;
+            padding-left: 1.5rem;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -1.5rem; top: 0.25rem;
+            width: 12px; height: 12px;
+            background: var(--accent); border-radius: 50%;
+            border: 2px solid var(--bg);
+            transform: translateX(-5px);
+        }
+        .timeline-header {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; flex-wrap: wrap; gap: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-title { font-size: 1rem; font-weight: 700; color: var(--primary); }
+        .timeline-company { color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+        .timeline-date { font-size: 0.78rem; color: var(--text-light); font-style: italic; }
+        .timeline-achievements {
+            margin-top: 0.5rem;
+            display: flex; flex-direction: column; gap: 0.3rem;
+        }
+        .timeline-achievement {
+            display: flex; align-items: flex-start; gap: 0.5rem;
+            font-size: 0.85rem; color: var(--text);
+        }
+        .timeline-achievement i { color: var(--gold); font-size: 0.7rem; margin-top: 0.25rem; }
+
+        footer {
+            background: var(--primary); color: rgba(255,255,255,0.4);
+            text-align: center; padding: 1.5rem 5%; font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats { gap: 1.2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero + About + Skills (Merged) -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-sparkles"></i> AI Product Manager &amp; Senior Delivery Manager</div>
+        <h1>Sobia <span>Vaity</span></h1>
+        <p class="hero-subtitle">
+            Results-driven Senior Delivery Manager and <strong>AI Product Manager</strong> with <strong>14+ years</strong> of experience leading cross-functional teams of <strong>FTE 100+</strong> across energy, insurance, visa services, and retail. Proven expertise in Agile/Scrum delivery, SDLC, PDLC framework, and program management for global Fortune 500 clients including <strong>BP, Shell, Aviva, ADNOC, and Hasbro</strong>.
+        </p>
+        <p class="hero-subtitle" style="margin-bottom: 1.5rem;">
+            <strong>As an AI PM, I leverage AI/ML to automate workflows, build intelligent agents, ship scalable products, and drive data-informed decisions</strong> — with hands-on understanding of LLMs, RAG architectures, Claude AI, and AI-driven process optimization.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item"><div class="stat-number">14+</div><div class="stat-label">Years</div></div>
+            <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">FTE Team</div></div>
+            <div class="stat-item"><div class="stat-number">30%</div><div class="stat-label">Cost Saved</div></div>
+            <div class="stat-item"><div class="stat-number">90+</div><div class="stat-label">Countries</div></div>
+        </div>
+        <div class="hero-contact">
+            <a href="mailto:sobiavaity@gmail.com"><i class="fas fa-envelope"></i> sobiavaity@gmail.com</a>
+            <a href="tel:+919594981141"><i class="fas fa-phone"></i> +91 95949 81141</a>
+            <a href="https://www.linkedin.com/in/sobia-vaity-4a443b11b" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#"><i class="fas fa-map-marker-alt"></i> Mumbai, MH</a>
+        </div>
+        <div class="hero-skills">
+            <span class="hero-skill-tag">PRD Writing</span>
+            <span class="hero-skill-tag">Product Roadmap</span>
+            <span class="hero-skill-tag">Strategy Planning</span>
+            <span class="hero-skill-tag">NSM Metrics</span>
+            <span class="hero-skill-tag">PDLC Framework</span>
+            <span class="hero-skill-tag">UX/UI Laws</span>
+            <span class="hero-skill-tag">User Research</span>
+            <span class="hero-skill-tag">A/B Testing</span>
+            <span class="hero-skill-tag">TAM/SAM/SOM</span>
+            <span class="hero-skill-tag">LLMs</span>
+            <span class="hero-skill-tag">RAG</span>
+            <span class="hero-skill-tag">Claude AI</span>
+            <span class="hero-skill-tag">Agent Building</span>
+            <span class="hero-skill-tag">Workflow Automation</span>
+            <span class="hero-skill-tag">Agile/Scrum</span>
+            <span class="hero-skill-tag">SDLC/ITIL</span>
+            <span class="hero-skill-tag">Capacity Planning</span>
+            <span class="hero-skill-tag">KPIs</span>
+            <span class="hero-skill-tag">RAID</span>
+            <span class="hero-skill-tag">Vendor Mgmt</span>
+            <span class="hero-skill-tag">AWS</span>
+            <span class="hero-skill-tag">SQL</span>
+            <span class="hero-skill-tag">Python</span>
+            <span class="hero-skill-tag">Azure DevOps</span>
+            <span class="hero-skill-tag">Power BI</span>
+            <span class="hero-skill-tag">Mixpanel</span>
+            <span class="hero-skill-tag">Figma</span>
+            <span class="hero-skill-tag">JIRA</span>
+            <span class="hero-skill-tag">SAP</span>
+            <span class="hero-skill-tag">React.js</span>
+            <span class="hero-skill-tag">Node.js</span>
+            <span class="hero-skill-tag">MySQL</span>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag">Portfolio</div>
+            <h2 class="section-title">Featured Case Studies</h2>
+            <p class="section-desc">Live product case studies demonstrating AI skills + product management expertise.</p>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-heartbeat"></i>
+                    <span class="project-badge">Product Strategy</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>VitaFit</span><span>Fitness App</span></div>
+                    <h3>VitaFit: Gamified Community &amp; Retention</h3>
+                    <p>Authored a PRD addressing Week-4 retention drop with VitaFit Squads (group challenges) and Coach Circles (small-cohort live sessions).</p>
+                    <div class="project-tags">
+                        <span class="project-tag">PRD</span><span class="project-tag">Gamification</span>
+                        <span class="project-tag">Retention</span><span class="project-tag">NSM</span>
+                    </div>
+                    <a href="/mnt/agents/upload/VitaFit_PRD.pdf" target="_blank" class="project-link">View PRD <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="project-badge">User Flows</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>VitaFit</span><span>UX Design</span></div>
+                    <h3>VitaFit: Gamification &amp; Challenge Flows</h3>
+                    <p>Designed low-fi flows for XP awards, streak counters, leaderboards, and viral invite loops with retention triggers.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">User Flows</span><span class="project-tag">Gamification</span>
+                        <span class="project-tag">Viral Loops</span>
+                    </div>
+                    <a href="/mnt/agents/upload/vitafit-core-flows.pdf" target="_blank" class="project-link">View Flows <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-utensils"></i>
+                    <span class="project-badge">UX Evaluation</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>Zomato</span><span>UX Case Study</span></div>
+                    <h3>Zomato: Food Ordering UX Evaluation</h3>
+                    <p>Heuristic evaluation using Nielsen's Heuristics &amp; UX Laws (Hick's, Fitts's, Jakob's). 5 issues identified, 6 redesign recommendations.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Heuristics</span><span class="project-tag">UX Laws</span>
+                        <span class="project-tag">Redesign</span><span class="project-tag">Mobile UX</span>
+                    </div>
+                    <a href="/mnt/agents/upload/Zomato_UX_Evaluation_1.pptx" target="_blank" class="project-link">View Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-spa"></i>
+                    <span class="project-badge">UX Analysis</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>Nykaa</span><span>UX Research</span></div>
+                    <h3>Nykaa: Beauty App UX Analysis</h3>
+                    <p>9-step user journey mapped for lotion purchase. 3 pain points identified with 7 prioritized recommendations and heuristic scores.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Journey Mapping</span><span class="project-tag">Heuristics</span>
+                        <span class="project-tag">E-commerce</span>
+                    </div>
+                    <a href="/mnt/agents/upload/Nykaa_UX_Presentation%20(1).pptx" target="_blank" class="project-link">View Analysis <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="project-badge">Market Research</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>Uber</span><span>Market Analysis</span></div>
+                    <h3>Uber: Demand Segmentation &amp; Sizing</h3>
+                    <p>Full segmentation (demo, behavioral, psychographic, geographic), TAM/SAM/SOM sizing, competitive landscape, and trend forecasting.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">TAM/SAM/SOM</span><span class="project-tag">Segmentation</span>
+                        <span class="project-tag">Competitive Analysis</span><span class="project-tag">Trends</span>
+                    </div>
+                    <a href="/mnt/agents/upload/Uber_Demand_Segmentation_Analysis.pdf" target="_blank" class="project-link">View Analysis <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-search"></i>
+                    <span class="project-badge">User Research</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>Uber</span><span>PM Research</span></div>
+                    <h3>Uber: User Research &amp; Insights</h3>
+                    <p>SurveyMonkey research uncovering pain points. 10 insights synthesized, 3 product interventions proposed with KPI targets.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">User Research</span><span class="project-tag">Survey Design</span>
+                        <span class="project-tag">Pain Points</span><span class="project-tag">NPS</span>
+                    </div>
+                    <a href="/mnt/agents/upload/Uber_User_Research_Report.pdf" target="_blank" class="project-link">View Report <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span class="project-badge">PM Framework</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>Uber</span><span>Problem Solving</span></div>
+                    <h3>Last 50 Meters: PM Framework</h3>
+                    <p>Structured framework for pickup friction: strategic goals, qualitative discovery, quantitative analysis, problem deconstruction, KPIs.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Problem Deconstruction</span><span class="project-tag">KPIs</span>
+                        <span class="project-tag">Research</span><span class="project-tag">Strategy</span>
+                    </div>
+                    <a href="/mnt/agents/upload/Last_50_Meters_PM_Framework.pdf" target="_blank" class="project-link">View Framework <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="project-badge">Product Strategy</span>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta"><span>B2B SaaS</span><span>Strategy Deck</span></div>
+                    <h3>B2B Learning: 3-Year Strategy</h3>
+                    <p>ICP definition, 3 buyer personas, 3-year roadmap ($1M to $30M ARR), revenue tiers, competitive moats, North Star Metric.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Strategy</span><span class="project-tag">Roadmap</span>
+                        <span class="project-tag">Revenue Model</span><span class="project-tag">North Star</span>
+                    </div>
+                    <a href="/mnt/agents/upload/B2B_Learning_Platform_Product_Strategy.pptx" target="_blank" class="project-link">View Strategy <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" style="background: var(--bg);">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag">Career</div>
+            <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Senior Delivery Manager</div><div class="timeline-company">BP &mdash; Pune, India</div></div>
+                    <div class="timeline-date">Sep 2025 &ndash; Feb 2026</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> <strong>30% cost optimization</strong> by restructuring FTE 100+ team, rightsizing capacity planning.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> <strong>Reduced unused apps</strong> via unified app plan (app rationalization) with AspenTech.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Managed Sustain &amp; DevOps contracts with Infosys and AspenTech; zero SLA misses.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Agile PM / Product Manager</div><div class="timeline-company">Publicis Sapient</div></div>
+                    <div class="timeline-date">Mar 2024 &ndash; Jan 2025</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> <strong>Delivered ADNOC digital product</strong> owning roadmap, PRDs, and business requirements.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Applied PDLC &amp; UX/UI laws; tracked NSM metrics; presented to senior leadership.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Leveraged Azure DevOps &amp; Power BI for CR reporting and capacity planning.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Global Senior Project Manager</div><div class="timeline-company">VFS Global</div></div>
+                    <div class="timeline-date">Aug 2023 &ndash; Mar 2024</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> <strong>Scaled VAC operations to 90+ countries</strong> across software, hardware, IT, security, staffing.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Managed concurrent portfolios: process enhancement, VAC setup, global IT deployment.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Senior PM / Product Manager</div><div class="timeline-company">ETP International Group</div></div>
+                    <div class="timeline-date">Feb 2023 &ndash; Jul 2023</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> <strong>Owned product strategy &amp; roadmap</strong> for Kotak General Insurance digital platform.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Wrote PRDs, defined NSM metrics; managed React.js, Node.js, Next.js, .NET, MySQL stack.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">IT Project Manager</div><div class="timeline-company">Tata Consultancy Services</div></div>
+                    <div class="timeline-date">Dec 2017 &ndash; Feb 2023</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Managed Shell &amp; Aviva accounts across SG1-SG6 lifecycle with ITIL &amp; Agile.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Set KPIs, negotiated budgets, prepared Forecast/PRM/QBR reports.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Delivered AWS &amp; SAP cloud projects; prepared BRDs, PIRA, Project Charters.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Project Manager (PMO)</div><div class="timeline-company">Tata Consultancy Services</div></div>
+                    <div class="timeline-date">Jul 2015 &ndash; Nov 2017</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Led PMO for Hasbro, Spin Master, PostNord TTH, Maersk — billing, invoicing, SOWs.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Allocated teams, processed CRs, audited resourcing; trained new PMO analysts.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <div><div class="timeline-title">Project Leader</div><div class="timeline-company">Tata Consultancy Services</div></div>
+                    <div class="timeline-date">Jan 2013 &ndash; Jun 2015</div>
+                </div>
+                <div class="timeline-achievements">
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Stakeholder reviews, budget monitoring, project documentation for UK clients.</div>
+                    <div class="timeline-achievement"><i class="fas fa-star"></i> Prepared energy consumption reports in Excel/PPT for management calls.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><a href="mailto:sobiavaity@gmail.com" style="color: rgba(255,255,255,0.5);">sobiavaity@gmail.com</a> &bull; <a href="tel:+919594981141" style="color: rgba(255,255,255,0.5);">+91 95949 81141</a> &bull; <a href="https://www.linkedin.com/in/sobia-vaity-4a443b11b" target="_blank" style="color: rgba(255,255,255,0.5);">LinkedIn</a> &bull; Mumbai, MH 400017</p>
+    <p style="margin-top: 0.3rem;">&copy; 2026 Sobia Vaity. AI Product Manager &amp; Senior Delivery Manager.</p>
+</footer>
+
+</body>
+</html>
