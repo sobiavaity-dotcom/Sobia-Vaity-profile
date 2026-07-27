@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobia Vaity — AI Product Manager & Senior Delivery Manager</title>
+    <meta name="description" content="Portfolio of Sobia Vaity — AI Product Manager, Senior Delivery Manager, and Program Leader with 15+ years of experience across Fortune 500 companies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f0f;
+            --secondary: #1a1a1a;
+            --accent: #2563eb;
+            --accent-light: #3b82f6;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --text-muted: #9ca3af;
+            --bg: #ffffff;
+            --bg-soft: #f9fafb;
+            --bg-card: #ffffff;
+            --border: #e5e7eb;
+            --border-light: #f3f4f6;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #f9fafb;
+                --secondary: #e5e7eb;
+                --text: #f3f4f6;
+                --text-light: #d1d5db;
+                --text-muted: #9ca3af;
+                --bg: #0f0f0f;
+                --bg-soft: #1a1a1a;
+                --bg-card: #1a1a1a;
+                --border: #2a2a2a;
+                --border-light: #1f1f1f;
+                --shadow: 0 1px 3px rgba(0,0,0,0.3);
+                --shadow-lg: 0 10px 40px rgba(0,0,0,0.4);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(var(--bg), 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(37, 99, 235, 0.04), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--text-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero-location {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--bg-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-light);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Skills */
+        .skills-section {
+            background: var(--bg-soft);
+            margin: 0;
+            max-width: 100%;
+            padding: 100px 24px;
+        }
+
+        .skills-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Experience */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 48px;
+            padding-left: 32px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .timeline-company {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-soft);
+            padding: 4px 12px;
+            border-radius: 100px;
+        }
+
+        .timeline-role {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .timeline-desc ul {
+            padding-left: 20px;
+        }
+
+        .timeline-desc li {
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Case Studies */
+        .case-studies {
+            display: grid;
+            gap: 24px;
+        }
+
+        .case-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .case-num {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+        .case-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .case-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: var(--bg-soft);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .case-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .case-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .case-details {
+            display: none;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .case-details.active {
+            display: block;
+        }
+
+        .case-details h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 20px 0 12px;
+        }
+
+        .case-details h4:first-child {
+            margin-top: 0;
+        }
+
+        .case-details ul {
+            padding-left: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .case-details li {
+            margin-bottom: 6px;
+        }
+
+        .case-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .case-toggle:hover {
+            gap: 10px;
+        }
+
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .case-metric {
+            text-align: center;
+            padding: 16px;
+            background: var(--bg-soft);
+            border-radius: var(--radius-sm);
+        }
+
+        .case-metric .num {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .case-metric .lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .cert-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-soft);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .cert-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--bg-soft);
+            text-align: center;
+            margin: 0;
+            max-width: 100%;
+            padding: 100px 24px;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-section h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .contact-section p {
+            font-size: 17px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border-light);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .timeline { padding-left: 20px; }
+            .case-card { padding: 24px; }
+            .hero { padding: 100px 20px 60px; }
+            section { padding: 60px 20px; }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">SV.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Available for opportunities
+            </div>
+            <h1>Sobia Vaity</h1>
+            <p class="hero-subtitle">AI Product Manager · Senior Delivery Manager · Program Leader</p>
+            <p class="hero-location">📍 Mumbai, MH · 15+ Years Experience · Fortune 500 Clients</p>
+            <div class="hero-cta">
+                <a href="#case-studies" class="btn btn-primary">View Case Studies →</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-header reveal">
+            <p class="section-tag">About Me</p>
+            <h2 class="section-title">Driving digital transformation at scale</h2>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-text">
+                <p>
+                    Results-driven <strong>AI Product Manager</strong> and <strong>Senior Delivery Manager</strong> with 15+ years of experience leading cross-functional teams of <strong>100+ FTE</strong> across energy, insurance, visa services, and retail sectors.
+                </p>
+                <br>
+                <p>
+                    Proven expertise in <strong>Agile/Scrum delivery</strong>, SDLC, PDLC framework, and program management for global Fortune 500 clients (<strong>BP, Shell, Aviva, ADNOC, Hasbro</strong>). As an AI PM, I leverage AI/ML to automate workflows, build intelligent agents, ship scalable products, and drive data-informed decisions — with hands-on understanding of <strong>LLMs, RAG architectures</strong>, and AI-driven process optimization.
+                </p>
+                <br>
+                <p>
+                    Skilled in strategy planning, product roadmap development, NSM metric definition, capacity planning, vendor management, and delivering complex multi-country programs on time and under budget.
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Team Size Led</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Cost Optimization</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">90+</div>
+                    <div class="stat-label">Countries Scaled</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="skills-section" id="skills">
+        <div class="skills-container">
+            <div class="section-header reveal">
+                <p class="section-tag">Expertise</p>
+                <h2 class="section-title">Core Competencies & Technical Skills</h2>
+            </div>
+            
+            <h3 style="font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 16px;">Product & Management</h3>
+            <div class="skills-grid reveal" style="margin-bottom: 32px;">
+                <div class="skill-tag">Product Management</div>
+                <div class="skill-tag">Program Management</div>
+                <div class="skill-tag">Agile & Scrum</div>
+                <div class="skill-tag">Strategy Planning</div>
+                <div class="skill-tag">Product Roadmap</div>
+                <div class="skill-tag">PRD / BRD / SOW</div>
+                <div class="skill-tag">PDLC Framework</div>
+                <div class="skill-tag">NSM Metrics</div>
+                <div class="skill-tag">UX/UI Laws</div>
+                <div class="skill-tag">Capacity Planning</div>
+                <div class="skill-tag">Vendor Management</div>
+                <div class="skill-tag">Contract Negotiation</div>
+                <div class="skill-tag">Change Management</div>
+                <div class="skill-tag">KPI & Metrics</div>
+                <div class="skill-tag">Risk & RAID Management</div>
+                <div class="skill-tag">Stakeholder Management</div>
+                <div class="skill-tag">Cross-functional Leadership</div>
+                <div class="skill-tag">Process Improvement</div>
+            </div>
+
+            <h3 style="font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 16px;">AI & Technical</h3>
+            <div class="skills-grid reveal" style="margin-bottom: 32px;">
+                <div class="skill-tag">AI/ML & LLMs</div>
+                <div class="skill-tag">RAG Architecture</div>
+                <div class="skill-tag">Agent Building</div>
+                <div class="skill-tag">Workflow Automation</div>
+                <div class="skill-tag">AWS</div>
+                <div class="skill-tag">SQL</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Azure DevOps</div>
+                <div class="skill-tag">Power BI</div>
+                <div class="skill-tag">Mixpanel</div>
+                <div class="skill-tag">Figma</div>
+                <div class="skill-tag">Claude AI</div>
+                <div class="skill-tag">ServiceNow</div>
+                <div class="skill-tag">JIRA</div>
+                <div class="skill-tag">SAP</div>
+                <div class="skill-tag">React.js</div>
+                <div class="skill-tag">Node.js</div>
+                <div class="skill-tag">Next.js</div>
+                <div class="skill-tag">.NET</div>
+                <div class="skill-tag">MySQL</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="experience">
+        <div class="section-header reveal">
+            <p class="section-tag">Career</p>
+            <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <div class="timeline reveal">
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">BP (British Petroleum)</span>
+                    <span class="timeline-date">Sep 2025 – Feb 2026</span>
+                </div>
+                <div class="timeline-role">Senior Delivery Manager — Pune, India</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Achieved <strong>30% cost optimization</strong> by restructuring the onsite delivery team of 100+ FTE, rightsizing capacity planning, and eliminating redundant vendor overhead across BP refineries in the US and Europe</li>
+                        <li>Reduced unused applications by implementing a unified app plan (app rationalization) in partnership with <strong>AspenTech</strong>, consolidating fragmented tools into a single integrated platform for downstream and midstream operations</li>
+                        <li>Owned the portfolio for <strong>Refinery Planning, Scheduling, Hydrocarbon Accounting, Process Models and Control</strong></li>
+                        <li>Managed Sustain and DevOps contracts with vendors (<strong>Infosys, AspenTech</strong>), aligning monthly goals and timelines to ensure on-time delivery and zero SLA misses</li>
+                        <li>Coordinated daily SCMM calls with distributed project teams, provided technical escalation support, and maintained proactive client communication across all delivery phases</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">Publicis Sapient</span>
+                    <span class="timeline-date">Mar 2024 – Jan 2025</span>
+                </div>
+                <div class="timeline-role">Agile Project Manager / Product Manager</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Delivered the <strong>ADNOC digital product</strong> by owning the product roadmap, writing PRDs, and leading business requirement analysis, daily stand-ups, risk mitigation, and RAID log maintenance across cross-functional squads</li>
+                        <li>Applied <strong>PDLC framework and UX/UI design principles</strong> to define product features; tracked NSM metrics and presented weekly status reports and effort trackers to senior leadership and clients</li>
+                        <li>Owned BRD, RFP, and RFQ preparation; facilitated Sprint Planning, Sprint Retrospectives, and Backlog Refinement with Product Owners and engineering teams to maintain velocity and quality</li>
+                        <li>Leveraged <strong>Azure DevOps and Power BI</strong> for CR reporting, capacity planning, and ServiceNow ticket validation, improving data-driven decision-making by the PMO</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">VFS Global</span>
+                    <span class="timeline-date">Aug 2023 – Mar 2024</span>
+                </div>
+                <div class="timeline-role">Global Senior Project Manager</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Scaled <strong>Visa Application Centre (VAC) operations to 90+ countries</strong> by leading end-to-end infrastructure projects covering software, hardware, IT security, hospitality, staffing, biometric systems, and website development</li>
+                        <li>Managed concurrent project portfolios including process enhancement, VAC setup, and global IT hardware/software deployment, ensuring consistent branding and compliance across regions</li>
+                        <li>Produced project trackers and stakeholder progress reports; partnered with regional operations teams and traveled internationally to oversee on-ground VAC launches</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">ETP International Group</span>
+                    <span class="timeline-date">Feb 2023 – Jul 2023</span>
+                </div>
+                <div class="timeline-role">Senior Project Manager / Product Manager</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Owned product strategy and roadmap for <strong>Kotak General Insurance's full digital platform</strong>, writing PRDs and defining NSM metrics while managing front-end and back-end development, UX/UI design, CMS, and API integration using React.js, Node.js, Next.js, .NET, and MySQL</li>
+                        <li>Applied UX/UI laws and PDLC framework to guide feature prioritization and design decisions; coordinated daily with developers and solution architects to resolve JIRA tickets and production bugs</li>
+                        <li>Presented product demos and roadmap updates to Kotak leadership, ensuring alignment between business goals and technical delivery</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">Tata Consultancy Services</span>
+                    <span class="timeline-date">Dec 2017 – Feb 2023</span>
+                </div>
+                <div class="timeline-role">IT Project Manager</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Managed large-scale accounts (<strong>Shell, Aviva</strong>) across the full project lifecycle (SG1–SG6), implementing ITIL methodology and Agile ways of working to deliver IT infrastructure and cloud (AWS, SAP) projects on time</li>
+                        <li>Set KPIs and goals for delivery teams, regularized timesheet compliance, and led induction training; maintained quality and compliance standards across all projects</li>
+                        <li>Negotiated project budgets and resource allocations with clients; prepared Forecast Reports, PRM, and QBR reports to drive executive decision-making</li>
+                        <li>Delegated and coordinated with Solution Architects and Developers for daily task alignment; prepared BRDs, Estimation Templates, PIRA documents, and Project Charters</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">Tata Consultancy Services</span>
+                    <span class="timeline-date">Jul 2015 – Nov 2017</span>
+                </div>
+                <div class="timeline-role">Project Manager (PMO)</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Led PMO operations for <strong>Hasbro, Spin Master, PostNord TTH, and Maersk</strong> accounts; managed monthly billing, invoicing, contract amendments, SOWs, and resource onboarding</li>
+                        <li>Allocated teams, approved leaves and payments, processed CR requests, and audited project resourcing; trained new PMO analysts on delivery standards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-company">Tata Consultancy Services</span>
+                    <span class="timeline-date">Jan 2013 – Jun 2015</span>
+                </div>
+                <div class="timeline-role">Project Leader</div>
+                <div class="timeline-desc">
+                    <ul>
+                        <li>Conducted stakeholder review meetings to assess project objectives, status, and risks; monitored budgets across the full project lifecycle to prevent cost overruns</li>
+                        <li>Maintained accurate records of requirements, design specs, and test results; prepared energy consumption reports in Excel/PowerPoint for UK client management calls</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="case-studies">
+        <div class="section-header reveal">
+            <p class="section-tag">Portfolio</p>
+            <h2 class="section-title">Featured Case Studies</h2>
+        </div>
+        <div class="case-studies">
+
+            <!-- Case Study 1: BP -->
+            <div class="case-card reveal" onclick="toggleCase(this)">
+                <div class="case-header">
+                    <span class="case-num">Case Study 01</span>
+                    <div class="case-tags">
+                        <span class="case-tag">Program Management</span>
+                        <span class="case-tag">Energy</span>
+                        <span class="case-tag">Digital Transformation</span>
+                    </div>
+                </div>
+                <h3>BP Refining Planning & Scheduling — System Modernization</h3>
+                <p>A phased digital transformation across planning, scheduling, hydrocarbon accounting & process control — replacing fragmented legacy tools with an integrated, digitally connected planning-to-accounting workflow across the refinery network.</p>
+                
+                <div class="case-metrics">
+                    <div class="case-metric"><div class="num">4</div><div class="lbl">Workstreams</div></div>
+                    <div class="case-metric"><div class="num">12-18</div><div class="lbl">Months</div></div>
+                    <div class="case-metric"><div class="num">1→N</div><div class="lbl">Rollout</div></div>
+                </div>
+
+                <div class="case-toggle">View Details →</div>
+
+                <div class="case-details">
+                    <h4>Objective & Business Context</h4>
+                    <p style="font-size: 14px; color: var(--text-light); line-height: 1.8;">Modernize and integrate bp's refinery planning, scheduling, hydrocarbon accounting, and process control systems. Tighter margin capture through better plan-to-actual accuracy, faster reconciliation, and reduced manual rework across planning, scheduling and accounting teams.</p>
+                    
+                    <h4>In Scope</h4>
+                    <ul>
+                        <li>LP-based refinery planning model upgrade & integration</li>
+                        <li>Scheduling tool modernization</li>
+                        <li>Hydrocarbon accounting reconciliation automation</li>
+                        <li>Process control / APC model refresh</li>
+                        <li>Single-site pilot before multi-site rollout</li>
+                    </ul>
+
+                    <h4>Timeline & Phases</h4>
+                    <ul>
+                        <li><strong>Phase 1 (Months 1–3):</strong> Discovery & Design — Current-state assessment, requirements, vendor & technology selection</li>
+                        <li><strong>Phase 2 (Months 4–8):</strong> Build & Parallel Run — Integrate planning, scheduling & hydrocarbon accounting; run parallel with legacy</li>
+                        <li><strong>Phase 3 (Months 9–12):</strong> Validate & Pilot — Validate process control / APC models; pilot site go-live and stabilization</li>
+                        <li><strong>Phase 4 (Months 13–18):</strong> Scale & Decommission — Multi-site rollout; retire legacy systems; benefits realization review</li>
+                    </ul>
+
+                    <h4>Technology Stack</h4>
+                    <ul>
+                        <li><strong>Planning:</strong> LP-based refinery planning (Aspen PIMS / Honeywell)</li>
+                        <li><strong>Scheduling:</strong> Aspen Refinery Scheduler or equivalent</li>
+                        <li><strong>Hydrocarbon Accounting:</strong> Reconciliation & mass-balance platform, historian-linked</li>
+                        <li><strong>Process Control / APC:</strong> DCS/APC layer (Honeywell, AspenTech)</li>
+                        <li><strong>Data Historian:</strong> OSIsoft PI as the real-time data backbone</li>
+                        <li><strong>Integration Layer:</strong> Middleware/API layer connecting all systems</li>
+                    </ul>
+
+                    <h4>Risk & Mitigation</h4>
+                    <ul>
+                        <li><strong>Data quality / integration issues:</strong> Phased parallel-run before cutover, with reconciliation checkpoints</li>
+                        <li><strong>Change resistance:</strong> Early involvement, champions network, structured training plan</li>
+                        <li><strong>Regulatory / safety risk:</strong> Staged validation, HAZOP-style review before go-live</li>
+                        <li><strong>Vendor / technology dependency:</strong> Clear SLAs, escalation paths, fallback to legacy during hypercare</li>
+                        <li><strong>Variable site readiness:</strong> Site readiness assessment ahead of each rollout wave</li>
+                    </ul>
+
+                    <h4>Why This Approach</h4>
+                    <ul>
+                        <li><strong>Dependency-driven phasing:</strong> Sequencing reflects real technical and safety dependencies, not calendar convenience</li>
+                        <li><strong>Measurable gates, not just dates:</strong> Every milestone has a pass/fail criterion the steering committee can govern against</li>
+                        <li><strong>Named risks with owners:</strong> Risk mitigation is specific and actionable, not generic boilerplate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Case Study 2: Zomato PM -->
+            <div class="case-card reveal" onclick="toggleCase(this)">
+                <div class="case-header">
+                    <span class="case-num">Case Study 02</span>
+                    <div class="case-tags">
+                        <span class="case-tag">Product Management</span>
+                        <span class="case-tag">Data Analytics</span>
+                        <span class="case-tag">Growth</span>
+                    </div>
+                </div>
+                <h3>Zomato — Optimizing Food Delivery Experience</h3>
+                <p>End-to-end funnel analysis, cohort retention strategy, and North Star metric framework for Tier-1 cities. A data-driven approach to engagement & retention across the discovery-to-delivery journey.</p>
+                
+                <div class="case-metrics">
+                    <div class="case-metric"><div class="num">+25%</div><div class="lbl">Conversion</div></div>
+                    <div class="case-metric"><div class="num">+18pp</div><div class="lbl">D30 Retention</div></div>
+                    <div class="case-metric"><div class="num">+32%</div><div class="lbl">User LTV</div></div>
+                    <div class="case-metric"><div class="num">-15%</div><div class="lbl">Discount Dep.</div></div>
+                </div>
+
+                <div class="case-toggle">View Details →</div>
+
+                <div class="case-details">
+                    <h4>Funnel Analysis — 7 Targeted Interventions</h4>
+                    <ul>
+                        <li><strong>App Open → Restaurant Discovery (15% drop-off):</strong> Implement personalized "Craving-based" home screen using time-of-day, past orders, and weather data to surface 3 curated restaurant collections</li>
+                        <li><strong>Restaurant Discovery → Menu View (17% drop-off):</strong> Introduce "Smart Menu Previews" — expandable dish cards showing top 3 dishes with images, prices, and ETA</li>
+                        <li><strong>Menu View → Cart Creation (16% drop-off):</strong> Deploy AI-powered "Complete Your Meal" recommendations suggesting complementary items based on cart contents and popular pairings</li>
+                        <li><strong>Cart → Checkout (12% drop-off):</strong> Dynamic "Cart Abandonment Recovery" with real-time incentives for carts >Rs.500 hesitating >2 mins</li>
+                        <li><strong>Checkout → Order Placed (5% drop-off):</strong> "One-Tap Order" for repeat users — pre-fill address, payment, auto-apply best coupon</li>
+                        <li><strong>Order Placed → Delivered (2% drop-off):</strong> "Predictive Delivery Promise" using ML models for ±5 min accurate windows with proactive delay communication</li>
+                        <li><strong>Post-Delivery Repeat (40% drop-off):</strong> "Reorder Loop" — 24h post-delivery, 1-tap reorder notification with AI "Try Something New" recommendations</li>
+                    </ul>
+
+                    <h4>Cohort Retention — 6 Distinct Strategies</h4>
+                    <ul>
+                        <li><strong>New Users:</strong> 3-order "Habit Builder" program — Order 1: 50% off, Order 2: free delivery, Order 3: Gold trial</li>
+                        <li><strong>Repeat Users:</strong> "Taste Evolution Engine" — AI tracking cuisine preferences over time, surfacing "trending in your taste profile"</li>
+                        <li><strong>High-Frequency (4+/mo):</strong> "Zomato Select" VIP tier with priority delivery, exclusive access, dedicated support</li>
+                        <li><strong>Low-Frequency (&lt;2/mo):</strong> Smart occasion triggers — detect weekends, cricket matches, festivals, weather for contextual nudges</li>
+                        <li><strong>Discount-Driven (70%+ coupons):</strong> "Zomato Coins" gamified loyalty — earn coins per order unlocking tiered rewards</li>
+                        <li><strong>Full-Price (&lt;30% coupons):</strong> "Zomato Reserve" white-glove concierge with fine-dining partnerships and guaranteed 30-min delivery</li>
+                    </ul>
+
+                    <h4>Metric Framework — 13 North Star Metrics</h4>
+                    <p style="font-size: 14px; color: var(--text-light); line-height: 1.8;">Complete ladder structures for each solution with Input (Leading), Output (Lagging), and Indicator metrics — enabling rigorous A/B testing and impact measurement across all 7 funnel stages and 6 cohort strategies.</p>
+
+                    <h4>Implementation Roadmap</h4>
+                    <ul>
+                        <li><strong>Phase 1 (Weeks 1-4):</strong> Quick wins — Smart Menu Previews, Cart Abandonment Recovery, Occasion Triggers</li>
+                        <li><strong>Phase 2 (Weeks 5-10):</strong> Core features — Personalized Home Screen, Complete Your Meal, One-Tap Checkout, Habit Builder</li>
+                        <li><strong>Phase 3 (Weeks 11-16):</strong> Premium programs — Zomato Select, Zomato Reserve, Taste Evolution, Zomato Coins</li>
+                        <li><strong>Phase 4 (Ongoing):</strong> Predictive Delivery Promise ML model training and rollout</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Case Study 3: Zomato UX -->
+            <div class="case-card reveal" onclick="toggleCase(this)">
+                <div class="case-header">
+                    <span class="case-num">Case Study 03</span>
+                    <div class="case-tags">
+                        <span class="case-tag">UX Evaluation</span>
+                        <span class="case-tag">Heuristics</span>
+                        <span class="case-tag">Redesign</span>
+                    </div>
+                </div>
+                <h3>Zomato Mobile App — UX Evaluation of Food Ordering Flow</h3>
+                <p>Nielsen's Usability Heuristics evaluation of the critical food ordering flow, mapping issues to established UX laws (Hick's, Fitts's, Jakob's) with targeted redesign recommendations for ~30% fewer taps to checkout.</p>
+                
+                <div class="case-metrics">
+                    <div class="case-metric"><div class="num">5</div><div class="lbl">Issues Found</div></div>
+                    <div class="case-metric"><div class="num">3</div><div class="lbl">UX Laws</div></div>
+                    <div class="case-metric"><div class="num">6</div><div class="lbl">Redesigns</div></div>
+                </div>
+
+                <div class="case-toggle">View Details →</div>
+
+                <div class="case-details">
+                    <h4>Critical Flow Evaluated</h4>
+                    <p style="font-size: 14px; color: var(--text-light); line-height: 1.8;">Search → Menu → Customize & Cart → Checkout & Payment → Order Tracking. Focus on Customize & Cart → Checkout stages where highest usability friction was observed.</p>
+
+                    <h4>Usability Issues Identified (Nielsen Heuristics)</h4>
+                    <ul>
+                        <li><strong>Visibility of System Status (Severity 3 — Major):</strong> Order status is unclear after payment. Generic spinner with no real-time delivery-partner assignment status leaves users unsure if order succeeded</li>
+                        <li><strong>Match: System & Real World (Severity 2 — Minor):</strong> Customization terms like "Add-ons" and "Customisations" appear without plain-language cues or icons, causing first-time users to misread portion and pricing changes</li>
+                        <li><strong>User Control & Freedom (Severity 3 — Major):</strong> No easy way to edit an order after "Proceed to Pay". Changing cart or delivery address requires backing out through multiple screens — no quick edit or undo path</li>
+                        <li><strong>Consistency & Standards (Severity 2 — Minor):</strong> Filter & sort controls move across screens. Filter/sort bar and veg-nonveg icons appear in different positions and styles on Home, Search, and Listing screens</li>
+                        <li><strong>Error Prevention (Severity 4 — Critical):</strong> Destructive actions have no confirmation. Removing a cart item or switching restaurants (which clears cart) happens instantly with no warning</li>
+                    </ul>
+
+                    <h4>UX Laws Applied</h4>
+                    <ul>
+                        <li><strong>Hick's Law:</strong> Restaurant listing shows cuisine, rating, offers, price, and sort filters all at once — forcing users to scan 6+ options before choosing</li>
+                        <li><strong>Fitts's Law:</strong> "Add" button sits in small, far-right corner; primary "Proceed to Pay" CTA is undersized relative to thumb-reach zone</li>
+                        <li><strong>Jakob's Law:</strong> Quantity stepper and veg/non-veg icon style deviate from standard e-commerce patterns users know from other apps</li>
+                    </ul>
+
+                    <h4>Redesign Recommendations</h4>
+                    <ul>
+                        <li><strong>Persistent live status bar:</strong> Replace generic spinner with real-time order-status bar showing confirmation, preparation, and delivery-partner assignment</li>
+                        <li><strong>One-tap cart editing:</strong> Floating "Edit Order" action available through checkout to adjust items or address without leaving payment screen</li>
+                        <li><strong>Smart-default filters:</strong> Show 2–3 smart-default filters (Rating, Delivery time) with "Advanced filters" drawer — cutting initial choices per Hick's Law</li>
+                        <li><strong>Bigger, thumb-zone CTAs:</strong> Enlarge "Add" and "Proceed to Pay" buttons into natural thumb-reach zone per Fitts's Law</li>
+                        <li><strong>Standardize familiar patterns:</strong> Align quantity stepper, veg/non-veg tags, and iconography with recognized e-commerce conventions per Jakob's Law</li>
+                        <li><strong>Confirm before destructive actions:</strong> Lightweight confirmation (with undo) before removing cart items or switching restaurants</li>
+                    </ul>
+
+                    <h4>Expected Impact</h4>
+                    <p style="font-size: 14px; color: var(--text-light); line-height: 1.8;">Small, targeted fixes to system status, cart control, consistency, and error prevention — guided by Hick's, Fitts's, and Jakob's laws — can meaningfully reduce friction in Zomato's most business-critical flow without a full redesign. Estimated ~30% fewer taps to complete checkout.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <p class="section-tag">Credentials</p>
+            <h2 class="section-title">Certifications & Education</h2>
+        </div>
+        <div class="certs-grid reveal">
+            <div class="cert-card">
+                <div class="cert-icon">🏆</div>
+                <div class="cert-info">
+                    <h4>SAFe Certified</h4>
+                    <p>Scaled Agile Framework</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">📋</div>
+                <div class="cert-info">
+                    <h4>ITIL 4 Foundation</h4>
+                    <p>IT Service Management</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">⚡</div>
+                <div class="cert-info">
+                    <h4>Lean Six Sigma Green Belt</h4>
+                    <p>Process Improvement</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🤖</div>
+                <div class="cert-info">
+                    <h4>AI Product Manager</h4>
+                    <p>Airtribe Certification</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">📊</div>
+                <div class="cert-info">
+                    <h4>TCS Mastercraft APM</h4>
+                    <p>Application Portfolio Manager</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">👑</div>
+                <div class="cert-info">
+                    <h4>PRINCE2 Foundation & Practitioner</h4>
+                    <p>Project Management</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">📈</div>
+                <div class="cert-info">
+                    <h4>CAPM</h4>
+                    <p>Certified Associate in PM</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🔄</div>
+                <div class="cert-info">
+                    <h4>PMI-ACP</h4>
+                    <p>Agile Coach Practitioner</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">☁️</div>
+                <div class="cert-info">
+                    <h4>Fundamentals of Cloud Computing</h4>
+                    <p>TCS Certification</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">🎓</div>
+                <div class="cert-info">
+                    <h4>Certificate in Micro-Finance</h4>
+                    <p>TCS Certification</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 28px; background: var(--bg-soft); border-radius: var(--radius); border: 1px solid var(--border);">
+            <h4 style="font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px;">Education</h4>
+            <p style="font-size: 16px; font-weight: 700; color: var(--primary);">Bachelor of Management Studies — Finance & Accounting</p>
+            <p style="font-size: 14px; color: var(--text-light);">Mithibai College, Mumbai, MH · April 2012</p>
+        </div>
+    </section>
+
+    <div class="contact-section" id="contact">
+        <div class="contact-container reveal">
+            <h2>Let's build something great together</h2>
+            <p>I'm currently open to AI Product Management, Senior Delivery Management, and Program Leadership opportunities with forward-thinking teams.</p>
+            <div class="contact-links">
+                <a href="mailto:sobiavaity@gmail.com" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    sobiavaity@gmail.com
+                </a>
+                <a href="tel:+919594981141" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +91 95949 81141
+                </a>
+                <a href="https://linkedin.com/in/sobia-vaity-4a443b11b" target="_blank" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Sobia Vaity. Built with care for recruiters and hiring managers.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Case study toggle
+        function toggleCase(card) {
+            const details = card.querySelector('.case-details');
+            const toggle = card.querySelector('.case-toggle');
+            
+            if (details.classList.contains('active')) {
+                details.classList.remove('active');
+                toggle.textContent = 'View Details →';
+                card.style.borderColor = '';
+            } else {
+                // Close others
+                document.querySelectorAll('.case-details.active').forEach(d => {
+                    d.classList.remove('active');
+                    d.closest('.case-card').querySelector('.case-toggle').textContent = 'View Details →';
+                    d.closest('.case-card').style.borderColor = '';
+                });
+                
+                details.classList.add('active');
+                toggle.textContent = 'Show Less ←';
+                card.style.borderColor = 'var(--accent)';
+            }
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 1px 20px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
