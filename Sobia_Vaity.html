@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobia Vaity — Résumé</title>
+<style>
+/* pdf2html base stylesheet — fixed-layout, faithful page reproduction. */
+html, body { margin: 0; padding: 0; }
+body { background: #e8e8e8; }
+
+/* One page = a positioning context sized to the PDF page box (CSS px). isolation:isolate makes it a
+   stacking context so each page's per-element paint-order z-indexes stay self-contained (and the fixed
+   sidebars keep sitting above every page's content, form fields included). */
+.page {
+	position: relative;
+	isolation: isolate;
+	margin: 8px auto;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+	overflow: hidden;
+}
+
+/* The text-suppressed background raster (vectors + images), behind the text. */
+.bg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 0;
+	user-select: none;
+	-webkit-user-select: none;
+	pointer-events: none;
+}
+
+/* Type3-only transparent overlay (Type3Mode.IMAGE): Type3 glyph shapes above the background, below text. */
+.t3o {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 0;
+	user-select: none;
+	-webkit-user-select: none;
+	pointer-events: none;
+	image-orientation: none;
+}
+
+/* A positioned text run. transform + font-size carry position/rotation/scale; the pooled style class
+   carries font-family/size/color. Runs are emitted in logical reading order (tagged PDFs) but carry an
+   inline z-index equal to their paint sequence, so visual stacking is unaffected by the DOM order. */
+.t {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	white-space: pre;
+	line-height: 1;
+	transform-origin: 0 0;
+	display: inline-block;
+}
+
+/* An extracted image. Each element carries an inline z-index equal to its paint sequence (this class value
+   is only a fallback), so images stack correctly over/under text and vectors no matter the DOM order. */
+.im {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	transform-origin: 0 0;
+	display: block;
+	/* PDF placement ignores EXIF Orientation; browsers honour it by default. Pass-through JPEGs may carry
+	   an Orientation tag, so pin it off to match the PDF (no-op for re-encoded images, which have no EXIF). */
+	image-orientation: none;
+}
+
+/* An extracted vector layer (SVG). Carries an inline z-index equal to its group's paint sequence (this
+   class value is only a fallback), so it layers correctly against text and images regardless of DOM order. */
+.vec {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	overflow: visible;
+	pointer-events: none;
+}
+
+/* Zero-size internal-link target anchor at a destination's exact Y; scroll lands here, not the page top. */
+.dst {
+	position: absolute;
+	left: 0;
+	width: 0;
+	height: 0;
+	scroll-margin-top: 8px;
+}
+
+/* Zero-size holder for <clipPath> defs referenced by clipped vector paths; takes no layout space. */
+.cdefs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+/* A detected ruled table (opt-in): a real, copyable/accessible <table> sized to the grid, laid over the
+   visual layer. Cells are transparent and border-less so the ruling lines and fills underneath show. */
+.tbl {
+	position: absolute;
+	z-index: 1000000000; /* above the paint-order content band (runs/images/vectors carry z-index = paint seq) */
+	border-collapse: collapse;
+	table-layout: fixed;
+	margin: 0;
+	color: #000;
+	line-height: 1.1;
+}
+.tbl td {
+	border: 0;
+	padding: 1px 2px;
+	overflow: hidden;
+	vertical-align: middle;
+	text-align: left;
+	white-space: normal;
+	word-break: break-word;
+}
+
+/* Interactive link boxes and form controls, above the text/image/table layer (which uses a paint-order
+   z-index band). Kept below the fixed sidebars (z-index:10 in the root context; each .page isolates its
+   own high z-indexes). */
+.lnk {
+	position: absolute;
+	z-index: 2000000000;
+	display: block;
+}
+
+.fld {
+	position: absolute;
+	z-index: 2000000000;
+	box-sizing: border-box;
+	font-size: 12px;
+	margin: 0;
+}
+
+/* Collapsible navigation sidebars (opt-in): outline (bookmarks) on the left, thumbnails on the right.
+   Both are fixed, scroll independently, sit above the pages and are hidden when printing. */
+.toc, .thumbs {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: 10;
+	background: rgba(250, 250, 250, .97);
+	box-shadow: 0 0 6px rgba(0, 0, 0, .25);
+	overflow: auto;
+	font-family: sans-serif;
+	font-size: 13px;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.toc {
+	left: 0;
+	width: 250px;
+}
+.thumbs {
+	right: 0;
+	width: 172px;
+}
+.toc summary, .thumbs summary {
+	cursor: pointer;
+	padding: 8px 10px;
+	font-weight: bold;
+	position: sticky;
+	top: 0;
+	background: inherit;
+	border-bottom: 1px solid #ddd;
+}
+.toc ul {
+	list-style: none;
+	margin: 0;
+	padding-left: 12px;
+}
+.toc li {
+	margin: 1px 0;
+}
+.toc a, .toc span {
+	display: block;
+	padding: 2px 6px;
+	text-decoration: none;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.toc a {
+	color: #06c;
+}
+.toc a:hover {
+	text-decoration: underline;
+	background: #eef4ff;
+}
+.toc span {
+	color: #333;
+}
+.thumbs ol {
+	list-style: none;
+	margin: 0;
+	padding: 8px;
+}
+.thumbs li {
+	margin: 0 0 10px;
+	text-align: center;
+}
+.thumbs a {
+	text-decoration: none;
+	color: #666;
+	font-size: 11px;
+}
+.thumbs img {
+	display: block;
+	width: 140px;
+	height: auto;
+	margin: 0 auto 2px;
+	border: 1px solid #bbb;
+	background: #fff;
+}
+.thumbs a:hover img {
+	border-color: #06c;
+	box-shadow: 0 0 0 2px #cfe0ff;
+}
+
+/* Print / PDF round-trip: one source page per printed page, no chrome margins or shadow.
+   The exact paper size is pinned by a generated @page rule when all pages share one size. */
+@media print {
+	body { background: #fff; }
+	.toc, .thumbs { display: none; }
+	.page { margin: 0; box-shadow: none; break-after: page; }
+	.page:last-child { break-after: auto; }
+}
+.c0{font-family:"f0", sans-serif;font-size:22.67px;color:#10222b}
+.c1{font-family:"f0", sans-serif;font-size:12.67px;color:#3f6470}
+.c2{font-family:"f1", sans-serif;font-size:11.33px;color:#10222b}
+.c3{font-family:"f1", sans-serif;font-size:12px;color:#1f5c74}
+.c4{font-family:"f0", sans-serif;font-size:11.33px;color:#3f6470}
+.c5{font-family:"f1", sans-serif;font-size:11.33px;color:#3f6470}
+.c6{font-family:"f1", sans-serif;font-size:12px;color:#10222b}
+.c7{font-family:"f0", sans-serif;font-size:12.67px;color:#10222b}
+.c8{font-family:"f0", sans-serif;font-size:12px;color:#10222b}
+@page{size:816px 1056px;margin:0}
+</style>
+</head>
+<body>
+<style>
+@font-face{font-family:"f0";src:url(data:font/woff;base64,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) format("woff");ascent-override:95.21%;descent-override:4.79%;line-gap-override:0%;}
+@font-face{font-family:"f1";src:url(data:font/woff;base64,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) format("woff");ascent-override:95.21%;descent-override:4.79%;line-gap-override:0%;}
+#p0{width:816px;height:1056px}
+</style>
+<div class="page" id="p0">
+<svg class="vec" style="z-index:143;left:261px;top:109.47px;overflow:hidden" width="113.6" height="3.2" viewBox="261 109.47 113.6 3.2"><path d="M262.6 111.1H373" fill="none" stroke="#1f5c74" stroke-width="1.2"/></svg>
+<svg class="vec" style="z-index:186;left:386.93px;top:109.47px;overflow:hidden" width="195.47" height="3.2" viewBox="386.93 109.47 195.47 3.2"><path d="M388.5 111.1H580.8" fill="none" stroke="#1f5c74" stroke-width="1.2"/></svg>
+<svg class="vec" style="z-index:220;left:594.73px;top:109.47px;overflow:hidden" width="153.6" height="3.2" viewBox="594.73 109.47 153.6 3.2"><path d="M596.3 111.1H746.7" fill="none" stroke="#1f5c74" stroke-width="1.2"/></svg>
+<svg class="vec" style="z-index:253;left:98.73px;top:126.13px;overflow:hidden" width="107.6" height="3.2" viewBox="98.73 126.13 107.6 3.2"><path d="M100.3 127.7H204.7" fill="none" stroke="#1f5c74" stroke-width="1.2"/></svg>
+<svg class="vec" style="z-index:1215;left:406.27px;top:315.07px;overflow:hidden" width="107.6" height="3.2" viewBox="406.27 315.07 107.6 3.2"><path d="M407.9 316.7H512.3" fill="none" stroke="#1f5c74" stroke-width="1.2"/></svg>
+<svg class="vec" style="z-index:4736;left:52.5px;top:164.23px;overflow:hidden" width="710.93" height="389.93" viewBox="52.5 164.23 710.93 389.93"><path d="M761.9 165.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 296.9H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 552.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 165.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 296.9H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 552.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/></svg>
+<p style="display:contents">
+<div class="t c0" style="z-index:1;transform:matrix(1,0,0,1,54.13,48.02)">SOBIA VAITY</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:12;transform:matrix(1,0,0,1,54.13,78.34)">AI Product Manager  ·  </div>
+<div class="t c1" style="z-index:35;transform:matrix(1,0,0,1,174.2,78.34)">AI Project Manager  ·  </div>
+<div class="t c1" style="z-index:58;transform:matrix(1,0,0,1,290.28,78.34)">Senior Delivery Manager</div>
+</p>
+<p style="display:contents">
+<div class="t c2" style="z-index:81;transform:matrix(1,0,0,1,54.13,99.08)">Mumbai, MH 400017  |  +91 95949 81141  |  </div>
+<div class="t c3" style="z-index:123;transform:matrix(1,0,0,1,262.6,98.44)">sobiavaity@gmail.com</div>
+<div class="t c2" style="z-index:144;transform:matrix(1,0,0,1,373.07,99.08)">  |  </div>
+<div class="t c3" style="z-index:149;transform:matrix(1,0,0,1,388.53,98.44)">linkedin.com/in/sobia-vaity-4a443b11b</div>
+<div class="t c2" style="z-index:187;transform:matrix(1,0,0,1,580.87,99.08)">  |  </div>
+<div class="t c3" style="z-index:192;transform:matrix(1,0,0,1,596.33,98.44)">github.com/sobiavaity-dotcom</div>
+</p>
+<p style="display:contents">
+<div class="t c4" style="z-index:221;transform:matrix(1,0,0,1,54.13,115.74)">Porolio  </div>
+<div class="t c3" style="z-index:231;transform:matrix(1,0,0,1,100.33,115.11)">sobiavaity.netlify.app</div>
+<div class="t c5" style="z-index:254;transform:matrix(1,0,0,1,204.87,115.74)">   —  ten product case studies: discovery, growth strategy, UX evaluaon, PRDs and applied AI.</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:348;transform:matrix(1,0,0,1,54.13,145.81)">PROFESSIONAL SUMMARY</div>
+</p>
+<p style="display:contents">
+<div class="t c6" style="z-index:368;transform:matrix(1,0,0,1,54.13,172.91)">Results-driven AI Product Manager and Senior Delivery Manager with 15+ years leading cross-funconal teams of 100+ FTE across energy, </div>
+<div class="t c6" style="z-index:502;transform:matrix(1,0,0,1,54.13,187.57)">insurance, visa services and retail. Proven experse in Agile/Scrum delivery, SDLC and PDLC frameworks, and programme management for global </div>
+<div class="t c6" style="z-index:642;transform:matrix(1,0,0,1,54.13,202.24)">Fortune 500 clients including bp, Shell, Aviva, ADNOC and Hasbro. As an AI PM, I use AI/ML to automate workows, build intelligent agents and </div>
+<div class="t c6" style="z-index:784;transform:matrix(1,0,0,1,54.13,216.91)">ship scalable products, with hands-on understanding of LLMs, RAG architectures and AI-driven process opmisaon. Skilled in strategy planning, </div>
+<div class="t c6" style="z-index:927;transform:matrix(1,0,0,1,54.13,231.57)">product roadmap development, north star metric denion, capacity planning, vendor management, and delivering complex mul-country </div>
+<div class="t c6" style="z-index:1058;transform:matrix(1,0,0,1,54.13,246.24)">programmes on me and under budget.</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:1093;transform:matrix(1,0,0,1,54.13,276.94)">SELECTED PRODUCT WORK</div>
+</p>
+<p style="display:contents">
+<div class="t c5" style="z-index:1114;transform:matrix(1,0,0,1,54.13,304.68)">Full case studies, including problem framing, analysis and source arfacts, at </div>
+<div class="t c3" style="z-index:1193;transform:matrix(1,0,0,1,407.87,304.04)">sobiavaity.netlify.app</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1216;transform:matrix(1,0,0,1,61.8,324.04)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1217;transform:matrix(1,0,0,1,75.2,324.04)">Uber — "The Last 50 Meters": pickup-fricon discovery framework combining rider shadowing and driver focus groups with cancellaon, </div>
+<div class="t c6" style="z-index:1349;transform:matrix(1,0,0,1,75.2,338.71)">GPS-delta and hotspot-clustering analysis; deconstructed to three root causes with a primary/secondary/fricon KPI set.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1468;transform:matrix(1,0,0,1,61.8,356.71)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1469;transform:matrix(1,0,0,1,75.2,356.71)">Airbnb India — product-led growth blueprint: cross-funconal enablement plus four growth loops, with two MVPs designed as fake-door </div>
+<div class="t c6" style="z-index:1601;transform:matrix(1,0,0,1,75.2,371.37)">and Wizard-of-Oz tests before any build.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1641;transform:matrix(1,0,0,1,61.8,389.37)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1642;transform:matrix(1,0,0,1,75.2,389.37)">Zomato — funnel and UX work: quaned drop-o across seven journey stages, isolang discovery (not checkout) as the constraint; </div>
+<div class="t c6" style="z-index:1770;transform:matrix(1,0,0,1,75.2,404.04)">separate heurisc evaluaon mapping ve usability issues to Nielsen and to Hick’s, Fis’s and Jakob’s laws.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1877;transform:matrix(1,0,0,1,61.8,422.04)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1878;transform:matrix(1,0,0,1,75.2,422.04)">VitaFit — retenon PRD: two interlocking community features with explicit non-goals, phased 6–8 week MVP scope, and a week-4 retenon </div>
+<div class="t c6" style="z-index:2012;transform:matrix(1,0,0,1,75.2,436.71)">target of 40% against a ~28% baseline.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2050;transform:matrix(1,0,0,1,61.8,454.71)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2051;transform:matrix(1,0,0,1,75.2,454.71)">B2B corporate learning plaorm — three-year product strategy as rst PM: ICP denion, four-layer revenue model, moat analysis and an </div>
+<div class="t c6" style="z-index:2185;transform:matrix(1,0,0,1,75.2,469.37)">outcome-based north star metric.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2217;transform:matrix(1,0,0,1,61.8,487.37)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2218;transform:matrix(1,0,0,1,75.2,487.37)">Applied AI — a reusable system prompt that produces reviewable, diable PRDs; and a design memo sorng ve support workows into </div>
+<div class="t c6" style="z-index:2347;transform:matrix(1,0,0,1,75.2,502.04)">agents, skills, and the pieces that should never touch a model.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c1" style="z-index:2410;transform:matrix(1,0,0,1,54.13,532.74)">PROFESSIONAL EXPERIENCE</div>
+</p>
+<p style="display:contents">
+<div class="t c7" style="z-index:2433;transform:matrix(1,0,0,1,54.13,563.21)">Senior Delivery Manager — bp</div>
+<div class="t c5" style="z-index:2461;transform:matrix(1,0,0,1,214.93,564.48)">   |   Sep 2025 – Feb 2026  ·  </div>
+<div class="t c5" style="z-index:2492;transform:matrix(1,0,0,1,343.9,564.48)">Pune, India</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2503;transform:matrix(1,0,0,1,61.8,579.97)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2504;transform:matrix(1,0,0,1,75.2,579.97)">Achieved 30% cost opmisaon by restructuring the onsite delivery team of 100+ FTE, rightsizing capacity planning and eliminang </div>
+<div class="t c6" style="z-index:2633;transform:matrix(1,0,0,1,75.2,594.64)">redundant vendor overhead across bp reneries in the US and Europe.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2700;transform:matrix(1,0,0,1,61.8,612.64)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2701;transform:matrix(1,0,0,1,75.2,612.64)">Reduced unused applicaons through a unied app raonalisaon plan with AspenTech, consolidang fragmented tools into a single </div>
+<div class="t c6" style="z-index:2828;transform:matrix(1,0,0,1,75.2,627.31)">integrated plaorm for downstream and midstream operaons.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2886;transform:matrix(1,0,0,1,61.8,645.31)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2887;transform:matrix(1,0,0,1,75.2,645.31)">Owned the porolio for Renery Planning, Scheduling, Hydrocarbon Accounng, Process Models and Control.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2990;transform:matrix(1,0,0,1,61.8,663.31)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2991;transform:matrix(1,0,0,1,75.2,663.31)">Managed Sustain and DevOps contracts with Infosys and AspenTech, aligning monthly goals and melines to ensure on-me delivery and </div>
+<div class="t c6" style="z-index:3122;transform:matrix(1,0,0,1,75.2,677.97)">zero SLA misses.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:3138;transform:matrix(1,0,0,1,61.8,695.97)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:3139;transform:matrix(1,0,0,1,75.2,695.97)">Coordinated daily scrum calls with distributed teams, provided technical escalaon support and maintained proacve client communicaon </div>
+<div class="t c6" style="z-index:3274;transform:matrix(1,0,0,1,75.2,710.64)">across all delivery phases.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c7" style="z-index:3301;transform:matrix(1,0,0,1,54.13,735.34)">Agile Project Manager / Product Manager — Publicis Sapient</div>
+<div class="t c5" style="z-index:3359;transform:matrix(1,0,0,1,373.2,736.61)">   |   Mar 2024 – Jan 2025</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:3385;transform:matrix(1,0,0,1,61.8,752.11)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:3386;transform:matrix(1,0,0,1,75.2,752.11)">Delivered the ADNOC digital product by owning the product roadmap, wring PRDs, and leading business requirement analysis, daily stand-</div>
+<div class="t c6" style="z-index:3521;transform:matrix(1,0,0,1,75.2,766.77)">ups, risk migaon and RAID log maintenance across cross-funconal squads.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:3595;transform:matrix(1,0,0,1,61.8,784.77)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:3596;transform:matrix(1,0,0,1,75.2,784.77)">Applied the PDLC framework and UX/UI design principles to dene product features; tracked NSM metrics and presented weekly status </div>
+<div class="t c6" style="z-index:3726;transform:matrix(1,0,0,1,75.2,799.44)">reports and eort trackers to senior leadership and clients.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:3786;transform:matrix(1,0,0,1,61.8,817.44)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:3787;transform:matrix(1,0,0,1,75.2,817.44)">Owned BRD, RFP and RFQ preparaon; facilitated sprint planning, retrospecves and backlog renement with product owners and </div>
+<div class="t c6" style="z-index:3911;transform:matrix(1,0,0,1,75.2,832.11)">engineering teams to maintain velocity and quality.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:3962;transform:matrix(1,0,0,1,61.8,850.11)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:3963;transform:matrix(1,0,0,1,75.2,850.11)">Leveraged Azure DevOps and Power BI for CR reporng, capacity planning and ServiceNow cket validaon, improving data-driven decision-</div>
+<div class="t c6" style="z-index:4097;transform:matrix(1,0,0,1,75.2,864.77)">making by the PMO.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c7" style="z-index:4115;transform:matrix(1,0,0,1,54.13,889.47)">Global Senior Project Manager — VFS Global</div>
+<div class="t c5" style="z-index:4157;transform:matrix(1,0,0,1,288.6,890.74)">   |   Aug 2023 – Mar 2024</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:4183;transform:matrix(1,0,0,1,61.8,906.24)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:4184;transform:matrix(1,0,0,1,75.2,906.24)">Scaled Visa Applicaon Centre operaons to 90+ countries by leading end-to-end infrastructure projects covering soware, hardware, IT </div>
+<div class="t c6" style="z-index:4318;transform:matrix(1,0,0,1,75.2,920.91)">security, hospitality, stang, biometric systems and website development.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:4391;transform:matrix(1,0,0,1,61.8,938.91)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:4392;transform:matrix(1,0,0,1,75.2,938.91)">Managed concurrent project porolios including process enhancement, VAC setup and global IT hardware/soware deployment, ensuring </div>
+<div class="t c6" style="z-index:4522;transform:matrix(1,0,0,1,75.2,953.57)">consistent branding and compliance across regions.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:4572;transform:matrix(1,0,0,1,61.8,971.57)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:4573;transform:matrix(1,0,0,1,75.2,971.57)">Produced project trackers and stakeholder progress reports; partnered with regional operaons teams and travelled internaonally to </div>
+<div class="t c6" style="z-index:4705;transform:matrix(1,0,0,1,75.2,986.24)">oversee on-ground VAC launches.</div>
+</p>
+</li>
+</ul>
+<a class="lnk" href="mailto:sobiavaity@gmail.com" style="left:262.46px;top:98.47px;width:110.55px;height:14.67px"></a>
+<a class="lnk" href="https://sobiavaity.netlify.app/" style="left:407.72px;top:304.07px;width:104.62px;height:14.67px"></a>
+<a class="lnk" href="https://sobiavaity.netlify.app/" style="left:100.19px;top:115.13px;width:104.62px;height:14.67px"></a>
+<a class="lnk" href="https://github.com/sobiavaity-dotcom/sobiavaity.github.io" style="left:596.19px;top:98.47px;width:150.62px;height:14.67px"></a>
+<a class="lnk" href="https://www.linkedin.com/in/sobia-vaity-4a443b11b" style="left:388.39px;top:98.47px;width:192.42px;height:14.67px"></a>
+</div>
+<style>
+#p1{width:816px;height:1056px}
+</style>
+<div class="page" id="p1">
+<svg class="vec" style="z-index:3480;left:52.5px;top:511.03px;overflow:hidden" width="710.93" height="257.13" viewBox="52.5 511.03 710.93 257.13"><path d="M761.9 512.5H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 611.1H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 682H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 766.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 512.5H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 611.1H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 682H54" fill="none" stroke="#b9c4c8" stroke-width="1"/><path d="M761.9 766.7H54" fill="none" stroke="#b9c4c8" stroke-width="1"/></svg>
+<p style="display:contents">
+<div class="t c7" style="z-index:1;transform:matrix(1,0,0,1,54.13,48.01)">Senior Project Manager / Product Manager — ETP Internaonal Group</div>
+<div class="t c5" style="z-index:66;transform:matrix(1,0,0,1,424.67,49.28)">   |   Feb 2023 – Jul 2023</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:92;transform:matrix(1,0,0,1,61.8,64.77)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:93;transform:matrix(1,0,0,1,75.2,64.77)">Owned product strategy and roadmap for Kotak General Insurance’s full digital plaorm, wring PRDs and dening NSM metrics while </div>
+<div class="t c6" style="z-index:222;transform:matrix(1,0,0,1,75.2,79.44)">managing front-end and back-end development, UX/UI design, CMS and API integraon using React.js, Node.js, Next.js, .NET and MySQL.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:353;transform:matrix(1,0,0,1,61.8,97.44)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:354;transform:matrix(1,0,0,1,75.2,97.44)">Applied UX/UI laws and the PDLC framework to guide feature priorisaon and design decisions; coordinated daily with developers and </div>
+<div class="t c6" style="z-index:486;transform:matrix(1,0,0,1,75.2,112.11)">soluon architects to resolve JIRA ckets and producon bugs.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:547;transform:matrix(1,0,0,1,61.8,130.11)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:548;transform:matrix(1,0,0,1,75.2,130.11)">Presented product demos and roadmap updates to Kotak leadership, ensuring alignment between business goals and technical delivery.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c7" style="z-index:678;transform:matrix(1,0,0,1,54.13,154.81)">IT Project Manager — Tata Consultancy Services</div>
+<div class="t c5" style="z-index:724;transform:matrix(1,0,0,1,306.93,156.08)">   |   Dec 2017 – Feb 2023</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:750;transform:matrix(1,0,0,1,61.8,171.57)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:751;transform:matrix(1,0,0,1,75.2,171.57)">Managed large-scale accounts (Shell, Aviva) across the full project lifecycle (SG1–SG6), implemenng ITIL methodology and Agile ways of </div>
+<div class="t c6" style="z-index:887;transform:matrix(1,0,0,1,75.2,186.24)">working to deliver IT infrastructure and cloud (AWS, SAP) projects on me.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:961;transform:matrix(1,0,0,1,61.8,204.24)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:962;transform:matrix(1,0,0,1,75.2,204.24)">Set KPIs and goals for delivery teams, regularised mesheet compliance and led inducon training; maintained quality and compliance </div>
+<div class="t c6" style="z-index:1094;transform:matrix(1,0,0,1,75.2,218.91)">standards across all projects.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1124;transform:matrix(1,0,0,1,61.8,236.91)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1125;transform:matrix(1,0,0,1,75.2,236.91)">Negoated project budgets and resource allocaons with clients; prepared Forecast Reports, PRM and QBR reports to drive execuve </div>
+<div class="t c6" style="z-index:1254;transform:matrix(1,0,0,1,75.2,251.57)">decision-making.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1270;transform:matrix(1,0,0,1,61.8,269.57)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1271;transform:matrix(1,0,0,1,75.2,269.57)">Coordinated with soluon architects and developers for daily task alignment; prepared BRDs, esmaon templates, PIRA documents and </div>
+<div class="t c6" style="z-index:1402;transform:matrix(1,0,0,1,75.2,284.24)">project charters.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c7" style="z-index:1419;transform:matrix(1,0,0,1,54.13,308.94)">Project Manager (PMO) — Tata Consultancy Services</div>
+<div class="t c5" style="z-index:1468;transform:matrix(1,0,0,1,331.53,310.21)">   |   Jul 2015 – Nov 2017</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1494;transform:matrix(1,0,0,1,61.8,325.71)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1495;transform:matrix(1,0,0,1,75.2,325.71)">Led PMO operaons for Hasbro, Spin Master, PostNord TTH and Maersk accounts; managed monthly billing, invoicing, contract </div>
+<div class="t c6" style="z-index:1617;transform:matrix(1,0,0,1,75.2,340.37)">amendments, SOWs and resource onboarding.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1658;transform:matrix(1,0,0,1,61.8,358.37)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1659;transform:matrix(1,0,0,1,75.2,358.37)">Allocated teams, approved leaves and payments, processed CR requests and audited project resourcing; trained new PMO analysts on </div>
+<div class="t c6" style="z-index:1788;transform:matrix(1,0,0,1,75.2,373.04)">delivery standards.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c7" style="z-index:1807;transform:matrix(1,0,0,1,54.13,397.74)">Project Leader — Tata Consultancy Services</div>
+<div class="t c5" style="z-index:1849;transform:matrix(1,0,0,1,282.8,399.01)">   |   Jan 2013 – Jun 2015</div>
+</p>
+<ul role="list" style="display:contents">
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:1875;transform:matrix(1,0,0,1,61.8,414.51)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:1876;transform:matrix(1,0,0,1,75.2,414.51)">Conducted stakeholder review meengs to assess project objecves, status and risks; monitored budgets across the full project lifecycle to </div>
+<div class="t c6" style="z-index:2015;transform:matrix(1,0,0,1,75.2,429.17)">prevent cost overruns.</div>
+</p>
+</li>
+<li role="listitem" style="display:contents">
+<div class="t c6" style="z-index:2037;transform:matrix(1,0,0,1,61.8,447.17)">–</div>
+<p style="display:contents">
+<div class="t c6" style="z-index:2038;transform:matrix(1,0,0,1,75.2,447.17)">Maintained accurate records of requirements, design specs and test results; prepared energy consumpon reports for UK client </div>
+<div class="t c6" style="z-index:2163;transform:matrix(1,0,0,1,75.2,461.84)">management calls.</div>
+</p>
+</li>
+</ul>
+<p style="display:contents">
+<div class="t c1" style="z-index:2180;transform:matrix(1,0,0,1,54.13,492.54)">CORE COMPETENCIES</div>
+</p>
+<p style="display:contents">
+<div class="t c2" style="z-index:2197;transform:matrix(1,0,0,1,54.13,519.68)">Product Management   ·   </div>
+<div class="t c2" style="z-index:2222;transform:matrix(1,0,0,1,172.97,519.68)">Project &amp; Programme Management   ·   </div>
+<div class="t c2" style="z-index:2259;transform:matrix(1,0,0,1,355.28,519.68)">Agile &amp; Scrum   ·   </div>
+<div class="t c2" style="z-index:2279;transform:matrix(1,0,0,1,437.95,519.68)">Strategy Planning   ·   </div>
+<div class="t c2" style="z-index:2303;transform:matrix(1,0,0,1,536.57,519.68)">Product Roadmap   ·   </div>
+<div class="t c2" style="z-index:2325;transform:matrix(1,0,0,1,637.47,519.68)">PRD / BRD / SOW   ·   </div>
+<div class="t c2" style="z-index:2347;transform:matrix(1,0,0,1,735.66,519.68)">PDLC </div>
+<div class="t c2" style="z-index:2352;transform:matrix(1,0,0,1,54.13,533.54)">Framework   ·   </div>
+<div class="t c2" style="z-index:2368;transform:matrix(1,0,0,1,124.74,533.54)">NSM Metrics   ·   </div>
+<div class="t c2" style="z-index:2386;transform:matrix(1,0,0,1,202.53,533.54)">UX/UI Laws   ·   </div>
+<div class="t c2" style="z-index:2403;transform:matrix(1,0,0,1,273.63,533.54)">AI/ML &amp; LLMs   ·   </div>
+<div class="t c2" style="z-index:2422;transform:matrix(1,0,0,1,356.5,533.54)">RAG Architecture   ·   </div>
+<div class="t c2" style="z-index:2445;transform:matrix(1,0,0,1,454.43,533.54)">Agent Building   ·   </div>
+<div class="t c2" style="z-index:2466;transform:matrix(1,0,0,1,539.55,533.54)">Workow Automaon   ·   </div>
+<div class="t c2" style="z-index:2490;transform:matrix(1,0,0,1,660.44,533.54)">Capacity Planning   ·   </div>
+<div class="t c2" style="z-index:2514;transform:matrix(1,0,0,1,54.13,547.41)">Vendor Management   ·   </div>
+<div class="t c2" style="z-index:2538;transform:matrix(1,0,0,1,170.61,547.41)">Contract Negoaon   ·   </div>
+<div class="t c2" style="z-index:2563;transform:matrix(1,0,0,1,285.25,547.41)">Change Management   ·   </div>
+<div class="t c2" style="z-index:2587;transform:matrix(1,0,0,1,402.18,547.41)">KPI &amp; Metrics   ·   </div>
+<div class="t c2" style="z-index:2607;transform:matrix(1,0,0,1,482.65,547.41)">Risk &amp; RAID Management   ·   </div>
+<div class="t c2" style="z-index:2636;transform:matrix(1,0,0,1,618.91,547.41)">Stakeholder Management   ·   </div>
+<div class="t c2" style="z-index:2665;transform:matrix(1,0,0,1,54.13,561.28)">Cross-funconal Leadership   ·   </div>
+<div class="t c2" style="z-index:2698;transform:matrix(1,0,0,1,199.82,561.28)">Process Improvement</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:2717;transform:matrix(1,0,0,1,54.13,591.14)">TECHNICAL SKILLS</div>
+</p>
+<p style="display:contents">
+<div class="t c2" style="z-index:2733;transform:matrix(1,0,0,1,54.13,618.28)">AWS   ·   </div>
+<div class="t c2" style="z-index:2743;transform:matrix(1,0,0,1,94.15,618.28)">SQL   ·   </div>
+<div class="t c2" style="z-index:2753;transform:matrix(1,0,0,1,129.93,618.28)">Python   ·   </div>
+<div class="t c2" style="z-index:2766;transform:matrix(1,0,0,1,180.76,618.28)">Azure DevOps   ·   </div>
+<div class="t c2" style="z-index:2785;transform:matrix(1,0,0,1,263.68,618.28)">Power BI   ·   </div>
+<div class="t c2" style="z-index:2800;transform:matrix(1,0,0,1,322.93,618.28)">Mixpanel   ·   </div>
+<div class="t c2" style="z-index:2815;transform:matrix(1,0,0,1,383.84,618.28)">Figma   ·   </div>
+<div class="t c2" style="z-index:2827;transform:matrix(1,0,0,1,429.64,618.28)">Claude AI   ·   </div>
+<div class="t c2" style="z-index:2843;transform:matrix(1,0,0,1,491.36,618.28)">ServiceNow   ·   </div>
+<div class="t c2" style="z-index:2860;transform:matrix(1,0,0,1,563.83,618.28)">JIRA   ·   </div>
+<div class="t c2" style="z-index:2871;transform:matrix(1,0,0,1,601.17,618.28)">SAP   ·   </div>
+<div class="t c2" style="z-index:2881;transform:matrix(1,0,0,1,636.96,618.28)">React.js   ·   </div>
+<div class="t c2" style="z-index:2896;transform:matrix(1,0,0,1,690.93,618.28)">Node.js   ·   </div>
+<div class="t c2" style="z-index:2910;transform:matrix(1,0,0,1,54.13,632.14)">Next.js   ·   .</div>
+<div class="t c2" style="z-index:2925;transform:matrix(1,0,0,1,106.82,632.14)">NET   ·   </div>
+<div class="t c2" style="z-index:2935;transform:matrix(1,0,0,1,143.38,632.14)">MySQL   ·   </div>
+<div class="t c2" style="z-index:2947;transform:matrix(1,0,0,1,193.96,632.14)">Microso Excel   ·   </div>
+<div class="t c2" style="z-index:2968;transform:matrix(1,0,0,1,282.51,632.14)">Microso Word   ·   </div>
+<div class="t c2" style="z-index:2988;transform:matrix(1,0,0,1,373.55,632.14)">HTML</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:2992;transform:matrix(1,0,0,1,54.13,662.01)">CERTIFICATIONS</div>
+</p>
+<p style="display:contents">
+<div class="t c2" style="z-index:3006;transform:matrix(1,0,0,1,54.13,689.14)">SAFe Cered   ·   </div>
+<div class="t c2" style="z-index:3025;transform:matrix(1,0,0,1,136.97,689.14)">PRINCE2 Foundaon &amp; Praconer   ·   </div>
+<div class="t c2" style="z-index:3062;transform:matrix(1,0,0,1,316.81,689.14)">ITIL 4 Foundaon   ·   </div>
+<div class="t c2" style="z-index:3085;transform:matrix(1,0,0,1,414.49,689.14)">Cered Associate in Project Management (CAPM)   ·   </div>
+<div class="t c2" style="z-index:3138;transform:matrix(1,0,0,1,666.63,689.14)">Lean Six Sigma </div>
+<div class="t c2" style="z-index:3153;transform:matrix(1,0,0,1,54.13,703.01)">Green Belt   ·   </div>
+<div class="t c2" style="z-index:3170;transform:matrix(1,0,0,1,121.35,703.01)">Agile Coach Praconer (PMI-ACP)   ·   </div>
+<div class="t c2" style="z-index:3209;transform:matrix(1,0,0,1,299.35,703.01)">AI Product Manager — Airtribe   ·   </div>
+<div class="t c2" style="z-index:3245;transform:matrix(1,0,0,1,460.04,703.01)">Fundamentals of Cloud Compung (TCS)   ·   </div>
+<div class="t c2" style="z-index:3288;transform:matrix(1,0,0,1,663.9,703.01)">TCS Mastercra </div>
+<div class="t c2" style="z-index:3303;transform:matrix(1,0,0,1,54.13,716.88)">Applicaon Porolio Manager   ·   </div>
+<div class="t c2" style="z-index:3337;transform:matrix(1,0,0,1,210.74,716.88)">Cercate in Micro-Finance (TCS)</div>
+</p>
+<p style="display:contents">
+<div class="t c1" style="z-index:3369;transform:matrix(1,0,0,1,54.13,746.74)">EDUCATION</div>
+</p>
+<p style="display:contents">
+<div class="t c8" style="z-index:3378;transform:matrix(1,0,0,1,54.13,773.84)">Bachelor of Management Studies — Finance &amp; Accounng</div>
+<div class="t c5" style="z-index:3430;transform:matrix(1,0,0,1,344,774.48)">   |   Mithibai College, Mumbai, MH   ·   </div>
+<div class="t c5" style="z-index:3472;transform:matrix(1,0,0,1,523.81,774.48)">Apr 2012</div>
+</p>
+</div>
+</body>
+</html>
